@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190f19">
+  <title>Azúcar y Ceniza — Un cuento de pastelería</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Azúcar y Ceniza inicio"><span class="brand-icon">✦</span><span>AZÚCAR <i>&</i> CENIZA</span></a>
+      <div class="chapter-label"><span class="status-dot"></span><span id="chapter">PRÓLOGO · LA OFERTA</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Activar sonido" title="Sonido">♫ <span id="sound-label">SONIDO: OFF</span></button>
+    </header>
+
+    <section class="game-frame" aria-label="Juego Azúcar y Ceniza">
+      <div class="scene-wrap">
+        <canvas id="scene" width="320" height="180" aria-label="Escena pixel art del juego"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-caption" id="scene-caption"><span>✦</span> LA CONFITERÍA DE LA SEÑORA MORA</div>
+        <div class="scene-badge" id="scene-badge">DÍA 01</div>
+        <div class="intro-overlay" id="intro-overlay">
+          <div class="intro-content">
+            <div class="eyebrow">UN CUENTO DE TERROR · PIXEL ART</div>
+            <h1>Azúcar <em>&</em><br>Ceniza</h1>
+            <p>Un trabajo dulce. Una casa demasiado silenciosa.<br>Y una receta que jamás debiste descubrir.</p>
+            <button class="primary-button" id="start-button">EMPEZAR LA HISTORIA <span>→</span></button>
+            <div class="intro-foot">WASD / FLECHAS PARA MOVERTE <span>·</span> TAMBIÉN PUEDES TOCAR</div>
+          </div>
+        </div>
+        <div class="escape-hud hidden" id="escape-hud">
+          <div class="escape-title"><span>¡CORRE!</span><small>NO DEJES QUE TE ALCANCE</small></div>
+          <div class="escape-track"><div class="escape-fill" id="escape-fill"></div><span class="runner-dot">●</span></div>
+          <div class="escape-meter" id="escape-meter">DISTANCIA 0%</div>
+        </div>
+        <div class="toast hidden" id="toast"></div>
+      </div>
+
+      <div class="game-content">
+        <aside class="progress-column">
+          <div class="progress-heading">TU TURNO <span id="day-count">01 / 03</span></div>
+          <div class="progress-list" id="progress-list">
+            <div class="progress-step active" data-step="0"><span class="step-icon">✧</span><span><b>La oferta</b><small>Conoce a tu jefa</small></span><i>●</i></div>
+            <div class="progress-step" data-step="1"><span class="step-icon">◉</span><span><b>La receta</b><small>Prepara sus cupcakes</small></span><i>○</i></div>
+            <div class="progress-step" data-step="2"><span class="step-icon">☽</span><span><b>El secreto</b><small>La verdad tras la puerta</small></span><i>○</i></div>
+            <div class="progress-step" data-step="3"><span class="step-icon">↗</span><span><b>La huida</b><small>Sal de la confitería</small></span><i>○</i></div>
+          </div>
+          <div class="keepsake"><span class="keepsake-icon">♧</span><span><b>AMULETO</b><small id="keepsake-text">Una cinta roja</small></span><span class="keepsake-count">✦</span></div>
+        </aside>
+
+        <section class="story-panel" aria-live="polite">
+          <div class="story-meta"><span class="story-location" id="story-location">CALLE LLOVIZNA · 6:10 PM</span><span class="story-mark">✦</span></div>
+          <h2 id="story-title">Un empleo bajo la lluvia</h2>
+          <p id="story-text">La confitería de la Señora Mora busca ayudante. El anuncio promete cama, comida y un sueldo generoso. Al otro lado de la ventana, una niña de vestido rojo se detiene a leerlo.</p>
+          <div class="action-area" id="action-area">
+            <button class="primary-button action-button" id="story-action">Entrar a la confitería <span>→</span></button>
+          </div>
+          <div class="story-footer"><span><b>EL LIBRO DE RECETAS</b></span><span id="hint-text">La noche huele a vainilla y lluvia.</span></div>
+        </section>
+      </div>
+      <footer class="game-footer"><span>☾ &nbsp; UNA FÁBULA INTERACTIVA</span><span>GUARDA TU CORAJE. NO TU CURIOSIDAD.</span><span>PIXEL ART · 2025</span></footer>
+    </section>
+    <div class="below-note"><span>✦</span> Cada receta es un minijuego. Cada puerta, una decisión.</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
